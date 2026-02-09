@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌅 Режим дня | Глаголы А1.1 | 2 класс</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Comfortaa:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Основная палитра — Солнечный день */
+            --primary: #039BE5;
+            --primary-light: #4FC3F7;
+            --primary-dark: #0277BD;
+            
+            --accent: #FF9800;
+            --accent-light: #FFB74D;
+            --accent-dark: #F57C00;
+            
+            --success: #43A047;
+            --success-bg: #E8F5E9;
+            --success-light: #81C784;
+            
+            --error: #E53935;
+            --error-bg: #FFEBEE;
+            --error-light: #EF5350;
+            
+            --ending-color: #D32F2F;
+            
+            --bg-gradient: linear-gradient(180deg, #87CEEB 0%, #E0F7FA 50%, #FFF8E1 100%);
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text-dark: #1A237E;
+            --text-medium: #37474F;
+            --text-light: #607D8B;
+            
+            --hint-bg: #FFF8E1;
+            --hint-border: #FFB300;
+            --rule-bg: #E3F2FD;
+            --rule-border: #2196F3;
+            
+            --azure-glow: rgba(0, 191, 255, 0.25);
+            --azure-glow-light: rgba(0, 191, 255, 0.12);
+            --azure-border: rgba(0, 191, 255, 0.4);
+            
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-md: 0 6px 20px rgba(0,0,0,0.12);
+            --shadow-lg: 0 12px 40px rgba(0,0,0,0.15);
+            --shadow-glow: 0 0 30px rgba(255, 193, 7, 0.3);
+            
+            --radius: 20px;
+            --radius-sm: 12px;
+            --radius-lg: 28px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            color: var(--text-dark);
+            line-height: 1.6;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Декоративные облака */
+        body::before,
+        body::after {
+            content: '';
+            position: fixed;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.7);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        body::before {
+            width: 200px;
+            height: 80px;
+            top: 10%;
+            left: -50px;
+            box-shadow: 60px -20px 0 20px rgba(255,255,255,0.6), 100px 0 0 30px rgba(255,255,255,0.5);
+            animation: floatCloud 20s ease-in-out infinite;
+        }
+
+        body::after {
+            width: 150px;
+            height: 60px;
+            top: 20%;
+            right: -30px;
+            box-shadow: -40px -15px 0 15px rgba(255,255,255,0.6), -80px 0 0 25px rgba(255,255,255,0.5);
+            animation: floatCloud 25s ease-in-out infinite reverse;
+        }
+
+        @keyframes floatCloud {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(30px); }
+        }
+
+        /* Солнце */
+        .sun {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, #FFD54F 0%, #FF9800 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 60px rgba(255, 193, 7, 0.6), 0 0 100px rgba(255, 152, 0, 0.4);
+            z-index: 0;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 60px rgba(255, 193, 7, 0.6); }
+            50% { transform: scale(1.05); box-shadow: 0 0 80px rgba(255, 193, 7, 0.8); }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 40px 25px;
+            background: linear-gradient(135deg, #1565C0 0%, #0D47A1 50%, #0A3D91 100%);
+            border-radius: var(--radius-lg);
+            margin-bottom: 25px;
+            box-shadow: var(--shadow-lg), 0 0 40px rgba(13, 71, 161, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 50%);
+            animation: shimmer 4s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.2); }
+        }
+
+        .header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header h1 {
+            font-family: 'Comfortaa', cursive;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 2px 3px 8px rgba(0,0,0,0.4);
+            position: relative;
+            z-index: 1;
+            margin-bottom: 10px;
+        }
+
+        .header .subtitle {
+            color: white;
+            font-size: 1.4rem;
+            font-weight: 800;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header .subtitle-uz {
+            color: rgba(255,255,255,0.95);
+            font-size: 1.2rem;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+            margin-top: 8px;
+            font-style: italic;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 16px 32px;
+            border: none;
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-medium);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            color: white;
+            box-shadow: var(--shadow-md), var(--shadow-glow);
+            transform: translateY(-2px);
+        }
+
+        /* Content Cards */
+        .content-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.4s ease; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Rules */
+        .rules-intro {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--hint-bg) 0%, #FFF3E0 100%);
+            border-radius: var(--radius);
+            border: 2px dashed var(--hint-border);
+        }
+
+        .verb-cards { display: grid; gap: 20px; }
+        .verb-card {
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .verb-header {
+            padding: 18px 25px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .verb-body { display: none; padding: 20px 25px; }
+        .verb-body.open { display: block; }
+
+        .conjugation-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 8px;
+        }
+
+        .conjugation-table tr { background: var(--rule-bg); }
+        .conjugation-table td { padding: 12px 18px; }
+        .conjugation-table td:first-child { font-weight: 700; color: var(--primary-dark); width: 100px; }
+
+        .ending {
+            color: var(--ending-color);
+            font-weight: 800;
+            background: #FFEBEE;
+            padding: 2px 6px;
+            border-radius: 5px;
+            border: 2px solid var(--ending-color);
+        }
+
+        /* Trainer Section */
+        .progress-info { display: flex; justify-content: space-between; margin-bottom: 12px; align-items: center; }
+        .progress-bar { height: 14px; background: #E0E0E0; border-radius: 10px; overflow: hidden; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, var(--success) 0%, var(--success-light) 100%); transition: width 0.5s ease; }
+
+        .question-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .question-emoji { font-size: 4rem; margin-bottom: 15px; }
+        .question-sentence { font-size: 1.8rem; font-weight: 700; margin: 20px 0; line-height: 1.5; padding: 15px; border-radius: var(--radius); }
+        .question-blank { border-bottom: 4px dashed var(--primary); min-width: 120px; display: inline-block; color: var(--primary); }
+
+        .options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 15px; margin: 25px 0; }
+        .option-btn {
+            padding: 20px;
+            border: none;
+            background: linear-gradient(135deg, #fff 0%, #f0f8ff 100%);
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-size: 1.4rem;
+            font-weight: 800;
+            box-shadow: 0 0 15px var(--azure-glow-light);
+            transition: all 0.2s;
+        }
+
+        .option-btn.correct { background: var(--success-bg); border: 2px solid var(--success); }
+        .option-btn.incorrect { background: var(--error-bg); border: 2px solid var(--error); }
+        .ending-highlight { color: var(--ending-color); font-weight: 900; }
+
+        .feedback { margin-top: 20px; padding: 15px; border-radius: var(--radius); display: none; }
+        .feedback.show { display: block; }
+
+        .buttons-row { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 25px; }
+        .hint-btn { padding: 14px 28px; background: var(--hint-bg); border: 2px dashed var(--hint-border); border-radius: var(--radius); font-weight: 700; cursor: pointer; }
+        .next-btn { display: none; padding: 14px 40px; background: var(--primary); color: white; border: none; border-radius: var(--radius); font-weight: 800; cursor: pointer; }
+        .next-btn.show { display: block; }
+
+        .footer { text-align: center; padding: 25px; color: var(--text-light); font-size: 0.9rem; }
+
+        /* --- АДАПТИВНОСТЬ ДЛЯ ТЕЛЕФОНОВ (FIX) --- */
+        @media (max-width: 480px) {
+            .container { padding: 10px; }
+            .header { padding: 15px 10px; margin-bottom: 15px; }
+            .header-badge { padding: 5px 12px; font-size: 0.85rem; margin-bottom: 8px; }
+            .header h1 { font-size: 1.5rem; margin-bottom: 5px; }
+            .header .subtitle, .header .subtitle-uz { font-size: 0.9rem; margin-top: 4px; }
+            
+            .tabs { gap: 8px; margin-bottom: 15px; }
+            .tab-btn { padding: 10px 15px; font-size: 0.9rem; }
+            
+            .content-card { padding: 15px; }
+            .question-emoji { font-size: 2.5rem; margin-bottom: 5px; }
+            .question-label { font-size: 0.85rem; margin-bottom: 5px; }
+            .question-sentence { font-size: 1.2rem; margin: 10px 0; padding: 10px; }
+            .question-blank { min-width: 80px; border-bottom-width: 3px; }
+
+            .options-grid { grid-template-columns: 1fr; gap: 8px; margin: 15px 0; }
+            .option-btn { padding: 12px; font-size: 1.1rem; }
+
+            .buttons-row { gap: 10px; margin-top: 15px; flex-direction: column; }
+            .hint-btn, .next-btn { width: 100%; padding: 12px; font-size: 1rem; text-align: center; }
+            
+            .progress-info { font-size: 0.85rem; }
+            .stat { padding: 4px 10px; font-size: 0.8rem; }
+            .sun { width: 40px; height: 40px; top: 10px; right: 10px; }
+            .footer { padding: 15px; font-size: 0.8rem; }
+        }
+
+        /* Result Modal */
+        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 1000; align-items: center; justify-content: center; padding: 20px; }
+        .modal-overlay.show { display: flex; }
+        .modal { background: white; border-radius: var(--radius-lg); padding: 30px; text-align: center; max-width: 400px; width: 100%; }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+    <div class="sun"></div>
+    <div class="container">
+        <header class="header">
+            <div class="header-badge"><span>📚</span><span>Уровень А1.1 • 2 класс</span></div>
+            <h1>🌅 Режим дня</h1>
+            <p class="subtitle">Спряжение глаголов • Fe'l tuslanishi</p>
+            <p class="subtitle-uz">Kun tartibi</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="rules"><span>📖</span><span>Правила</span></button>
+            <button class="tab-btn" data-tab="trainer"><span>✏️</span><span>Тренажёр</span></button>
+        </nav>
+
+        <main>
+            <section id="rules" class="tab-content active">
+                <div class="content-card">
+                    <div class="rules-intro">
+                        <h2>📝 Как спрягать глаголы?</h2>
+                        <p>Нажми на глагол, чтобы увидеть формы!</p>
+                    </div>
+                    <div class="verb-cards" id="verbCards"></div>
+                </div>
+            </section>
+
+            <section id="trainer" class="tab-content">
+                <div class="content-card">
+                    <div id="startScreen" class="start-screen" style="text-align: center; padding: 20px;">
+                        <div style="font-size: 4rem; margin-bottom: 15px;">🚀</div>
+                        <h2 style="margin-bottom: 10px;">Готов проверить свои знания?</h2>
+                        <p style="margin-bottom: 20px;">25 заданий на спряжение глаголов</p>
+                        <button id="startBtn" style="padding: 15px 40px; background: var(--success); color: white; border: none; border-radius: var(--radius); font-weight: 800; cursor: pointer;">Начать! Boshlash!</button>
+                    </div>
+
+                    <div id="quizContent" class="hidden">
+                        <div class="progress-container" style="margin-bottom: 15px;">
+                            <div class="progress-info">
+                                <span id="progressText">Вопрос 1 из 25</span>
+                                <div style="display: flex; gap: 10px;">
+                                    <span class="stat" style="color: var(--success);">✅ <span id="correctCount">0</span></span>
+                                    <span class="stat" style="color: var(--error);">❌ <span id="incorrectCount">0</span></span>
+                                </div>
+                            </div>
+                            <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width: 0%"></div></div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-emoji" id="questionEmoji">🌅</div>
+                            <p class="question-label">Выбери правильную форму: <br><i style="color: var(--accent-dark)">To'g'ri shaklni tanlang:</i></p>
+                            <p class="question-sentence" id="questionSentence">Я <span class="question-blank">_____</span> в 7 утра.</p>
+                            <div class="options-grid" id="optionsGrid"></div>
+                            
+                            <div class="feedback" id="feedback">
+                                <div id="feedbackTitle" style="font-weight: 800; margin-bottom: 5px;"></div>
+                                <div id="feedbackRule" style="font-size: 0.9rem;"></div>
+                            </div>
+
+                            <div class="buttons-row">
+                                <button class="hint-btn" id="hintBtn">💡 Подсказка</button>
+                                <button class="next-btn" id="nextBtn">Дальше ➡</button>
+                            </div>
+                            <div id="hintContent" class="hidden" style="margin-top: 15px; padding: 15px; background: var(--hint-bg); border-radius: var(--radius-sm); text-align: left; border: 1px solid var(--hint-border);">
+                                <div id="hintSubject" style="font-weight: 700; margin-bottom: 8px;"></div>
+                                <table id="hintTable" style="width: 100%; font-size: 0.9rem;"></table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>© 2026 Хамидов Бахтияр, учитель РКИ, Узбекистан</p>
+            <p>@rki_uz_bot</p>
+        </footer>
+    </div>
+
+    <div class="modal-overlay" id="resultModal">
+        <div class="modal">
+            <div style="font-size: 4rem;" id="resultEmoji">🏆</div>
+            <h2 id="resultTitle">Отлично!</h2>
+            <div style="font-size: 2.5rem; font-weight: 900; color: var(--primary); margin: 15px 0;" id="resultScore">0%</div>
+            <p id="resultDetails" style="margin-bottom: 20px;"></p>
+            <button id="restartBtn" style="padding: 12px 30px; background: var(--accent); color: white; border: none; border-radius: var(--radius); cursor: pointer; font-weight: 700;">Пройти заново</button>
+        </div>
+    </div>
+
+    <script>
+        const verbsData = [
+            { infinitive: "вставать", translation: "turmoq", emoji: "🌅", forms: [{p: "Я", f: "встаю", s: "вста", e: "ю"}, {p: "Ты", f: "встаёшь", s: "вста", e: "ёшь"}, {p: "Он/Она", f: "встаёт", s: "вста", e: "ёт"}, {p: "Мы", f: "встаём", s: "вста", e: "ём"}, {p: "Вы", f: "встаёте", s: "вста", e: "ёте"}, {p: "Они", f: "встают", s: "вста", e: "ют"}]},
+            { infinitive: "умываться", translation: "yuvinmoq", emoji: "🚿", forms: [{p: "Я", f: "умываюсь", s: "умыва", e: "ю", post: "сь"}, {p: "Ты", f: "умываешься", s: "умыва", e: "ешь", post: "ся"}, {p: "Он/Она", f: "умывается", s: "умыва", e: "ет", post: "ся"}, {p: "Мы", f: "умываемся", s: "умыва", e: "ем", post: "ся"}, {p: "Вы", f: "умываетесь", s: "умыва", e: "ете", post: "сь"}, {p: "Они", f: "умываются", s: "умыва", e: "ют", post: "ся"}]},
+            { infinitive: "спать", translation: "uxlamoq", emoji: "😴", forms: [{p: "Я", f: "сплю", s: "спл", e: "ю"}, {p: "Ты", f: "спишь", s: "сп", e: "ишь"}, {p: "Он/Она", f: "спит", s: "сп", e: "ит"}, {p: "Мы", f: "спим", s: "сп", e: "им"}, {p: "Вы", f: "спите", s: "сп", e: "ите"}, {p: "Они", f: "спят", s: "сп", e: "ят"}]},
+            { infinitive: "ложиться спать", translation: "uxlashga yotmoq", emoji: "🛏️", forms: [{p: "Я", f: "ложусь", s: "лож", e: "у", post: "сь"}, {p: "Ты", f: "ложишься", s: "лож", e: "ишь", post: "ся"}, {p: "Он/Она", f: "ложится", s: "лож", e: "ит", post: "ся"}, {p: "Мы", f: "ложимся", s: "лож", e: "им", post: "ся"}, {p: "Вы", f: "ложитесь", s: "лож", e: "ите", post: "сь"}, {p: "Они", f: "ложатся", s: "лож", e: "ат", post: "ся"}]},
+            { infinitive: "идти", translation: "bormoq", emoji: "🚶", forms: [{p: "Я", f: "иду", s: "ид", e: "у"}, {p: "Ты", f: "идёшь", s: "ид", e: "ёшь"}, {p: "Он/Она", f: "идёт", s: "ид", e: "ёт"}, {p: "Мы", f: "идём", s: "ид", e: "ём"}, {p: "Вы", f: "идёте", s: "ид", e: "ёте"}, {p: "Они", f: "идут", s: "ид", e: "ут"}]}
+        ];
+
+        let questions = [];
+        verbsData.forEach(v => {
+            v.forms.forEach(f => {
+                questions.push({
+                    verb: v.infinitive, emoji: v.emoji, subject: f.p, 
+                    sentence: `${f.p} _____ ${v.infinitive === 'идти' ? 'в школу' : v.infinitive === 'спать' ? 'ночью' : 'вовремя'}.`,
+                    correct: f.f, stem: f.s, end: f.e, post: f.post || '',
+                    options: shuffle([f.f, v.forms[Math.floor(Math.random()*6)].f, v.forms[Math.floor(Math.random()*6)].f])
+                });
+            });
+        });
+
+        let cur = 0, score = 0, errors = 0, answered = false;
+        function shuffle(a) { return a.sort(() => Math.random() - 0.5); }
+        
+        function init() {
+            const container = document.getElementById('verbCards');
+            verbsData.forEach((v, i) => {
+                const card = document.createElement('div');
+                card.className = 'verb-card';
+                card.innerHTML = `<div class="verb-header" onclick="this.nextElementSibling.classList.toggle('open')"><span>${v.emoji} ${v.infinitive.toUpperCase()}</span><span>${v.translation}</span></div>
+                <div class="verb-body"><table class="conjugation-table">${v.forms.map(f => `<tr><td>${f.p}</td><td>${f.s}<span class="ending">${f.e}</span>${f.post||''}</td></tr>`).join('')}</table></div>`;
+                container.appendChild(card);
+            });
+
+            document.querySelectorAll('.tab-btn').forEach(b => b.onclick = () => {
+                document.querySelectorAll('.tab-btn, .tab-content').forEach(el => el.classList.remove('active'));
+                b.classList.add('active');
+                document.getElementById(b.dataset.tab).classList.add('active');
+            });
+
+            document.getElementById('startBtn').onclick = start;
+            document.getElementById('nextBtn').onclick = next;
+            document.getElementById('restartBtn').onclick = () => location.reload();
+            document.getElementById('hintBtn').onclick = () => document.getElementById('hintContent').classList.toggle('hidden');
+        }
+
+        function start() {
+            questions = shuffle(questions).slice(0, 25);
+            document.getElementById('startScreen').classList.add('hidden');
+            document.getElementById('quizContent').classList.remove('hidden');
+            show();
+        }
+
+        function show() {
+            answered = false;
+            const q = questions[cur];
+            document.getElementById('progressText').innerText = `Вопрос ${cur+1} из 25`;
+            document.getElementById('progressFill').style.width = `${(cur/25)*100}%`;
+            document.getElementById('questionEmoji').innerText = q.emoji;
+            document.getElementById('questionSentence').innerHTML = q.sentence.replace('_____', '<span class="question-blank">_____</span>');
+            document.getElementById('nextBtn').classList.remove('show');
+            document.getElementById('feedback').classList.remove('show');
+            document.getElementById('hintContent').classList.add('hidden');
+            
+            const grid = document.getElementById('optionsGrid');
+            grid.innerHTML = '';
+            [...new Set(q.options)].forEach(opt => {
+                const b = document.createElement('button');
+                b.className = 'option-btn';
+                b.innerText = opt;
+                b.onclick = () => check(opt, b);
+                grid.appendChild(b);
+            });
+
+            document.getElementById('hintSubject').innerText = `Субъект: ${q.subject}`;
+            const vInfo = verbsData.find(v => v.infinitive === q.verb);
+            document.getElementById('hintTable').innerHTML = vInfo.forms.map(f => `<tr><td>${f.p}</td><td>${f.s}<b>${f.e}</b>${f.post||''}</td></tr>`).join('');
+        }
+
+        function check(val, btn) {
+            if (answered) return;
+            answered = true;
+            const q = questions[cur];
+            const isCorrect = val === q.correct;
+            
+            if (isCorrect) { score++; document.getElementById('correctCount').innerText = score; btn.classList.add('correct'); }
+            else { errors++; document.getElementById('incorrectCount').innerText = errors; btn.classList.add('incorrect'); }
+            
+            document.getElementById('questionSentence').innerHTML = q.sentence.replace('_____', `<span style="color:var(--success)">${q.stem}<span class="ending-highlight">${q.end}</span>${q.post}</span>`);
+            document.getElementById('feedback').classList.add('show');
+            document.getElementById('feedbackTitle').innerText = isCorrect ? "✅ Правильно!" : "❌ Ошибка!";
+            document.getElementById('feedbackRule').innerText = `${q.subject} + ${q.correct}`;
+            document.getElementById('nextBtn').classList.add('show');
+        }
+
+        function next() {
+            cur++;
+            if (cur < 25) show();
+            else {
+                document.getElementById('resultModal').classList.add('show');
+                const p = Math.round((score/25)*100);
+                document.getElementById('resultScore').innerText = `${p}%`;
+                document.getElementById('resultDetails').innerText = `Правильно: ${score}, Ошибок: ${errors}`;
+                document.getElementById('resultTitle').innerText = p > 80 ? "Великолепно!" : p > 50 ? "Хорошо!" : "Нужно повторить";
+            }
+        }
+
+        init();
+    </script>
+</body>
+</html>
